@@ -1,0 +1,44 @@
+{
+  "compilerOptions": {
+    /* Base Options */
+    "target": "ES2022", // Modern JS features
+    "module": "NodeNext", // Native ESM support for Node
+    "moduleResolution": "NodeNext", // Correct resolution for ESM
+    "lib": [
+      "ES2022"
+    ], // Target runtime libraries
+    "types": [
+      "node"
+    ], // Include Node.js types
+    "outDir": "./dist", // Compiled JS output folder
+    "rootDir": "./src", // Source code location
+    /* Strictness - Crucial for Production */
+    "strict": true, // Enables all strict type-checking
+    "noUnusedLocals": true, // Error on unused variables
+    "noUnusedParameters": true, // Error on unused parameters
+    // "noImplicitReturns": true, // Ensure all code paths return a value
+    "noFallthroughCasesInSwitch": true, // Prevent switch-case bugs
+    /* Performance & Interop */
+    "esModuleInterop": true, // Simplified CommonJS imports
+    "forceConsistentCasingInFileNames": true, // Prevent OS-specific path issues
+    "skipLibCheck": true, // Faster builds by skipping node_modules checks
+    "sourceMap": false, // Set to false for production to reduce bundle size
+    /* Build Artifacts */
+    // "declaration": true, // Generates .d.ts files for library consumers
+    "removeComments": true, // Strips comments to save space
+    "paths": {
+      "@/*": [
+        "./src/*"
+      ] /* Your custom @src alias */
+    },
+  },
+  "include": [
+    "src/**/*"
+  ], // Only compile files in src
+  "exclude": [
+    "node_modules",
+    "dist",
+    "**/*.spec.ts",
+    "**/*.test.ts"
+  ] // Exclude deps and tests from build
+}

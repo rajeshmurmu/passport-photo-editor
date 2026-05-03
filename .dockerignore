@@ -1,0 +1,69 @@
+# Version control
+.git
+.gitignore
+.gitattributes
+
+# Dependencies
+node_modules
+npm-debug.log
+yarn-error.log
+pnpm-debug.log
+
+# Build artifacts (only needed during build)
+dist
+build
+.next
+*.tsbuildinfo
+
+# Development files
+.DS_Store
+.env
+.env.local
+.env.*.local
+.vscode
+.idea
+*.swp
+*.swo
+*~
+.prettierignore
+
+# Documentation
+README.md
+CHANGELOG.md
+LICENSE
+docs/
+
+# CI/CD
+.github
+.gitlab-ci.yml
+.circleci
+azure-pipelines.yml
+
+# Testing
+.nyc_output
+coverage
+test-results
+*.test.ts
+*.spec.ts
+
+# Temporary files
+temp
+tmp
+.cache
+
+# IDE
+.vscode
+.idea
+*.code-workspace
+*.iml
+
+# OS
+Thumbs.db
+.DS_Store
+
+# Project specific
+client/public/temp
+server/public/outputs
+server/public/uploads/*.jpg
+server/public/uploads/*.png
+server/public/uploads/*.jpeg

@@ -1,0 +1,61 @@
+
+services:
+  client:
+    build:
+      context: ./client
+      dockerfile: Dockerfile
+    container_name: passport-photo-editor-client
+    ports:
+      - "5173:80"
+    environment:
+      - VITE_API_URL=http://localhost:3001/api
+    depends_on:
+      - server
+    networks:
+      - passport-network
+    healthcheck:
+      test: ["CMD", "wget", "--quiet", "--tries=1", "--spider", "http://localhost/"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 40s
+
+  server:
+    build:
+      context: ./server
+      dockerfile: Dockerfile
+    container_name: passport-photo-editor-server
+    ports:
+      - "3001:3001"
+    environment:
+      - NODE_ENV=production
+      - PORT=3001
+    # - CLIENT_URL=http://localhost
+    # Add your environment variables here:
+    # - REMOVE_BG_API_KEY=${REMOVE_BG_API_KEY}
+    # - CLOUDINARY_CLOUD_NAME=${CLOUDINARY_CLOUD_NAME}
+    # - CLOUDINARY_API_KEY=${CLOUDINARY_API_KEY}
+    # - CLOUDINARY_API_SECRET=${CLOUDINARY_API_SECRET}
+    env_file:
+      - .env
+    # volumes:
+    #   - ./server/public/uploads:/app/public/uploads
+    #   - ./server/public/outputs:/app/public/outputs
+    # user: "0:0"
+    networks:
+      - passport-network
+    healthcheck:
+      test: ["CMD", "node", "-e", "require('http').get('http://localhost:3001/api/health', (r) => {if (r.statusCode !== 200) throw new Error(r.statusCode)})"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 40s
+
+networks:
+  passport-network:
+    driver: bridge
+
+# or if you want to run as root user run the compose file as follows with user id 0:0 or root:root
+# if you want to run the server as non-root user run the following command in the server directory project root.
+# sudo chown -R 1001:1001 server/public/uploads server/public/outputs
+# chmod -R 775 server/public/uploads server/public/outputs
